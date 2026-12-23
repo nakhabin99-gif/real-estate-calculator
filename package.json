@@ -1,0 +1,31 @@
+{
+  "name": "real-estate-calculator",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Управление девелоперским проектом: сценарное моделирование с учётом проектного финансирования и эскроу",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "local": "node scripts/start.mjs",
+    "dev": "next dev -H 127.0.0.1",
+    "build": "next build",
+    "start": "next start -H 127.0.0.1",
+    "test": "vitest run",
+    "typecheck": "next typegen && tsc --noEmit"
+  },
+  "dependencies": {
+    "next": "^16.5.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "recharts": "^3.11.3",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.2"
+  }
+}
