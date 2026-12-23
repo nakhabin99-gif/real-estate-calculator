@@ -1,0 +1,43 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: npm ci
+      - run: npm test
+      - run: npm run typecheck
+
+  windows-start:
+    name: Windows start.bat (Node ${{ matrix.node }})
+    runs-on: windows-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node: [22, 24]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ matrix.node }}
+      # Как у пользователя: распакованный ZIP в папке с пробелом и кириллицей
+      - name: Unpack ZIP and run start.bat
+        shell: pwsh
+        run: |
+          git archive --format=zip -o "$env:RUNNER_TEMP\app.zip" HEAD
+          $dir = "$env:RUNNER_TEMP\Мои загрузки\pulse"
+          Expand-Archive "$env:RUNNER_TEMP\app.zip" $dir
+          & "$dir\start.bat" --smoke
+          exit $LASTEXITCODE
